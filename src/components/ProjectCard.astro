@@ -1,0 +1,21 @@
+---
+import { projectAreas, projectStatuses, type Project } from '../data/projects';
+import Icon from './Icon.astro';
+interface Props { project: Project; index: number }
+const { project, index } = Astro.props;
+---
+<article class="project-card" data-project-id={project.slug}>
+  <a class="project-cover" href={`/projects/${project.slug}/`} aria-label={`Read the ${project.title} case study`}>
+    <div class="cover-top"><span class="mono">{String(index + 1).padStart(2, '0')} / {projectAreas[project.area]}</span><Icon name="arrow" /></div>
+    <span class:list={['project-wordmark', { 'wordmark-lower': project.slug === 'kognition' }]}>{project.display}</span>
+    <span class="cover-caption">{project.subtitle}</span>
+    <span class="cover-rule" aria-hidden="true"></span>
+  </a>
+  <div class="project-card-body">
+    <div class="project-meta"><span>{project.region}</span><span class:list={['status-label', { 'status-active': project.status === 'active' }]}>{projectStatuses[project.status]}</span></div>
+    <h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
+    <p>{project.summary}</p>
+    <p class="project-role">{project.role}</p>
+    <ul class="tag-list" aria-label="Project topics">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+  </div>
+</article>

@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, projectAreas, projectStatuses, type Project } from '../../data/projects';
+export const getStaticPaths = (() => projects.map((project) => ({ params: { slug: project.slug }, props: { project } }))) satisfies GetStaticPaths;
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<Layout title={project.title} description={project.summary}>
+  <header class="page-heading case-heading">
+    <a class="text-link back-link" href="/projects/"><Icon name="back" size={17} />All projects</a>
+    <p class="eyebrow">{projectAreas[project.area]} / {projectStatuses[project.status]}</p>
+    <h1>{project.title}<br /><span class="heading-muted">{project.subtitle}</span></h1>
+    <p class="lede">{project.summary}</p>
+    <dl class="case-facts"><div><dt>My role</dt><dd>{project.role}</dd></div><div><dt>Organization</dt><dd>{project.organization}</dd></div><div><dt>Scope</dt><dd>{project.region}</dd></div></dl>
+  </header>
+  <div class="case-body">
+    <div class="prose"><h2>The context</h2><p>{project.context}</p><h2>My contribution</h2><ul>{project.contributions.map((contribution) => <li>{contribution}</li>)}</ul>
+      <section class="outcome" aria-labelledby="outcome-heading"><h2 id="outcome-heading">What it made possible</h2><p>{project.outcome}</p></section>
+      {project.outcomeNote && <p class="small">{project.outcomeNote}</p>}
+      <a class="text-link" href="/projects/">Explore more work <Icon name="arrow" size={17} /></a>
+    </div>
+    <aside class="case-aside"><h2>Explore the project</h2><ul class="reference-list">{project.links.map((link) => <li><a href={link.url}>{link.label} ↗</a></li>)}</ul><h2 style="margin-top: 2rem;">In this work</h2><ul class="tag-list">{project.tags.map((tag) => <li>{tag}</li>)}</ul></aside>
+  </div>
+</Layout>

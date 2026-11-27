@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, projectAreas, projectStatuses } from '../../data/projects';
+---
+<Layout title="Projects" description="AI platforms, multilingual digital assistants, and research systems. Explore Thiago Salles's work on Kognition, DIRECTV, Bradesco BIA, Lotte, and more.">
+  <header class="page-heading"><p class="eyebrow">Projects / Research into practice</p><h1>Built for real<br />problems.</h1><p class="lede">From an open-source AI control plane to digital assistants across languages and countries. A selection of the systems I’ve helped bring to life—and the work behind them.</p></header>
+  <div class="page-body">
+    <p class="filter-warning" role="status" data-filter-warning hidden></p>
+    <form class="filter-panel" data-project-controls aria-label="Filter projects" hidden><div class="filter-row">
+      <div class="field"><label for="project-area">Area</label><select id="project-area" name="area"><option value="">All areas</option>{Object.entries(projectAreas).map(([id, label]) => <option value={id}>{label}</option>)}</select></div>
+      <div class="field"><label for="project-status">Status</label><select id="project-status" name="status"><option value="">All work</option>{Object.entries(projectStatuses).map(([id, label]) => <option value={id}>{label}</option>)}</select></div>
+      <button class="button button-quiet" type="button" data-reset-projects>Clear filters</button>
+    </div></form>
+    <noscript><p class="small">All projects are available below. Enable JavaScript to filter by area and status.</p></noscript>
+    <div class="result-bar"><span role="status" aria-live="polite" aria-atomic="true" data-project-count>{projects.length} projects</span><span>Current platforms & past engagements</span></div>
+    <div class="project-grid project-results">{projects.map((project, index) => <ProjectCard project={project} index={index} />)}</div>
+    <section class="empty-state" data-empty-projects hidden><h2>No projects in this combination.</h2><p>Try another area or include past work.</p><button class="button button-quiet" type="button" data-reset-projects>Clear filters</button></section>
+  </div>
+  <script src="../../scripts/projects.ts"></script>
+</Layout>

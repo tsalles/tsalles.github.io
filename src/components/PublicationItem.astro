@@ -1,0 +1,38 @@
+---
+import { publicationTypes, type Publication } from '../data/publications';
+import { authorName, isThiago, publicationUrl, toBibtex } from '../lib/citations';
+import Icon from './Icon.astro';
+interface Props { publication: Publication; compact?: boolean }
+const { publication, compact = false } = Astro.props;
+const citation = toBibtex(publication);
+---
+<article class:list={['publication', { 'publication-compact': compact }]} data-publication-id={publication.id} id={publication.id}>
+  <div class="publication-meta">
+    <span class="venue-label">{publication.venueShort ?? publication.venue}</span>
+    <span>{publication.year}</span>
+    {!compact && <span>{publicationTypes[publication.type].singular}</span>}
+  </div>
+  <h3><a href={publicationUrl(publication)}>{publication.title}<Icon name="arrow" size={17} /></a></h3>
+  <p class="authors">
+    {publication.authors.map((author, index) => (
+      <>{index > 0 && ', '}{isThiago(author) ? <strong>{authorName(author)}</strong> : authorName(author)}</>
+    ))}
+  </p>
+  {!compact && publication.summary && <p class="publication-summary">{publication.summary}</p>}
+  {!compact && (
+    <div class="publication-actions">
+      <a class="text-link" href={publicationUrl(publication)}>{publication.doi ? 'Publisher' : 'Source record'} <Icon name="arrow" size={15} /></a>
+      <details class="citation">
+        <summary>BibTeX</summary>
+        <div class="citation-panel">
+          <pre tabindex="0" aria-label={`BibTeX for ${publication.title}`}><code>{citation}</code></pre>
+          <div class="inline-actions">
+            <button type="button" class="button button-small button-quiet" data-copy-citation hidden>Copy citation</button>
+            <a class="text-link" download={`${publication.id}.bib`} href={`data:application/x-bibtex;charset=utf-8,${encodeURIComponent(citation)}`}>Download .bib</a>
+          </div>
+          <p class="citation-status small" data-citation-status role="status"></p>
+        </div>
+      </details>
+    </div>
+  )}
+</article>

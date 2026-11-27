@@ -128,3 +128,16 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Website build and test output
+.astro/
+playwright-report/
+test-results/
+
+# Private website inputs and local configuration
+resources/
+links.txt
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

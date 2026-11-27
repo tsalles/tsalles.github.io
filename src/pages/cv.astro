@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { profile, experience, education, certifications } from '../data/profile';
+import { publications } from '../data/publications';
+import { projects } from '../data/projects';
+const formatDate = (date: string) => new Intl.DateTimeFormat('en', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(`${date}T00:00:00Z`));
+---
+<Layout title="CV" description="Thiago Salles's professional and research background: Microsoft, IBM, UOL, UFMG, TILDIAR, selected projects, and publications.">
+  <header class="page-heading"><p class="eyebrow">Curriculum vitae</p><h1>Thiago Salles.</h1><p class="lede">Cloud Solution Architect · Data & AI · Microsoft<br />Researcher member · INCT TILDIAR</p><p class="small">{profile.location} · Updated November 2026</p><div class="inline-actions"><a class="text-link" href={profile.links.linkedin}>LinkedIn <Icon name="arrow" size={16} /></a><a class="text-link" href={profile.links.lattes}>Lattes CV <Icon name="arrow" size={16} /></a><button type="button" class="button button-quiet print-action" data-print hidden><Icon name="print" size={17} />Print / save as PDF</button></div><noscript><p class="small">Use your browser’s Print command to print or save this public CV as a PDF.</p></noscript></header>
+  <div class="cv-layout">
+    <aside class="cv-sidebar"><nav aria-label="CV sections"><a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#research">Research & open source</a><a href="#selected-work">Selected projects</a><a href="#selected-papers">Selected publications</a></nav><p class="small">A public overview of my professional and research work.</p></aside>
+    <div>
+      <section class="cv-section" id="profile"><h2>Profile</h2><p>I work across applied machine learning, information retrieval, and the engineering of AI-based systems. My background combines research in classification with hands-on delivery of AI platforms, virtual assistants, and data infrastructure.</p></section>
+      <section class="cv-section" id="experience"><h2>Professional experience</h2>{experience.map((entry) => <article class="timeline-item"><h3>{entry.organization}</h3><div class="timeline-meta"><span>{entry.role}</span><span>{entry.dates}</span></div><p>{entry.description}</p></article>)}</section>
+      <section class="cv-section" id="education"><h2>Education</h2>{education.map((entry) => <article class="timeline-item"><h3>{entry.degree}</h3><div class="timeline-meta"><span>{entry.institution}</span>{entry.dates && <span>{entry.dates}</span>}</div></article>)}</section>
+      <section class="cv-section" id="certifications"><h2>Certifications</h2>{certifications.map((certification) => <article class="timeline-item"><h3>{certification.title}</h3><div class="timeline-meta"><span>{certification.issuer}</span>{certification.earnedOn && <span>Earned <time datetime={certification.earnedOn}>{formatDate(certification.earnedOn)}</time></span>}{certification.expiresOn && <span>Expires <time datetime={certification.expiresOn}>{formatDate(certification.expiresOn)}</time></span>}</div></article>)}</section>
+      <section class="cv-section" id="research"><h2>Research & open source</h2><article class="timeline-item"><h3><a href={profile.links.tildiar}>INCT TILDIAR</a></h3><p>Researcher member working on applied machine learning, with a focus on data classification.</p></article><article class="timeline-item"><h3><a href="/projects/kognition/">Kognition</a></h3><p>Ideator, project lead, and maintainer of the official Microsoft open-source project for declarative AI-agent orchestration.</p></article><article class="timeline-item"><h3>Research interests</h3><p>Text classification, ensemble learning, temporal robustness, information retrieval, and retrieval-based approaches to large label spaces.</p></article></section>
+      <section class="cv-section" id="selected-work"><h2>Selected projects</h2>{projects.filter((project) => project.featured).map((project) => <article class="timeline-item"><h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3><div class="timeline-meta"><span>{project.role}</span><span>{project.region}</span></div><p>{project.summary}</p></article>)}</section>
+      <section class="cv-section" id="selected-papers"><h2>Selected publications</h2>{publications.filter((publication) => publication.featured).map((publication) => <PublicationItem publication={publication} compact />)}<a class="text-link" href="/publications/">Full bibliography & citations <Icon name="arrow" size={16} /></a></section>
+    </div>
+  </div>
+</Layout>
